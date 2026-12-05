@@ -1,0 +1,143 @@
+{% extends 'projects/base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-folder2"></i> {{ project.name }}</h2>
+    <a href="{% url 'projects:project_list' %}" class="btn btn-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<p class="text-muted">{{ project.description }}</p>
+<p><small class="text-muted"><i class="bi bi-person"></i> Created by <strong>{{ project.created_by.username }}</strong> on {{ project.created_at|date:"M d, Y" }}</small></p>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <h6>Progress - {{ done_tasks }}/{{ total_tasks }} tasks completed</h6>
+        <div class="progress" style="height: 25px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: {{ progress }}">
+                {{ progress }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                <i class="bi bi-people"></i> Members
+            </div>
+            <div class="card-body">
+                {% if members %}
+                <ul class="list-group list-group-flush">
+                    {% for m in members %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-person-circle"></i> {{ m.user.username }}</span>
+                        {% if project.created_by == request.user %}
+                        <a href="{% url 'projects:remove_member' project.pk m.user.id %}"
+                           class="btn btn-sm btn-danger">
+                            <i class="bi bi-x"></i>
+                        </a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted small">No members yet.</p>
+                {% endif %}
+                {% if project.created_by == request.user %}
+                <a href="{% url 'projects:add_member' project.pk %}" class="btn btn-sm btn-dark mt-2">
+                    <i class="bi bi-person-plus"></i> Add Member
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                <i class="bi bi-list-task"></i> Tasks
+            </div>
+            <div class="card-body">
+                {% if tasks %}
+                <ul class="list-group list-group-flush">
+                    {% for task in tasks %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ task.title }}</strong>
+                                {% if task.assigned_to %}
+                                <small class="text-muted ms-2">
+                                    <i class="bi bi-person"></i> {{ task.assigned_to.username }}
+                                </small>
+                                {% endif %}
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge
+                                    {% if task.status == 'done' %}bg-success
+                                    {% elif task.status == 'in_progress' %}bg-warning text-dark
+                                    {% else %}bg-secondary{% endif %}">
+                                    {{ task.get_status_display }}
+                                </span>
+                                {% if request.user == project.created_by or request.user == task.assigned_to %}
+                                <form method="post" action="{% url 'projects:task_update_status' project.pk task.pk %}">
+                                    {% csrf_token %}
+                                    <select name="status" class="form-select form-select-sm" style="width: auto;"
+                                        onchange="this.form.submit()">
+                                        <option value="todo" {% if task.status == 'todo' %}selected{% endif %}>To Do</option>
+                                        <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                        <option value="done" {% if task.status == 'done' %}selected{% endif %}>Done</option>
+                                    </select>
+                                </form>
+                                {% endif %}
+                                {% if request.user == project.created_by %}
+                                <a href="{% url 'projects:task_delete' project.pk task.pk %}"
+                                   class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if task.description %}
+                        <small class="text-muted">{{ task.description }}</small>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted small">No tasks yet.</p>
+                {% endif %}
+                {% if project.created_by == request.user %}
+                <a href="{% url 'projects:task_create' project.pk %}" class="btn btn-sm btn-dark mt-2">
+                    <i class="bi bi-plus-circle"></i> Add Task
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-clock-history"></i> History
+    </div>
+    <div class="card-body">
+        {% if history %}
+        <ul class="list-group list-group-flush">
+            {% for log in history %}
+            <li class="list-group-item">
+                <small class="text-muted">{{ log.timestamp|date:"M d, Y H:i" }}</small>
+                - {{ log.action }}
+                <small class="text-muted">by {{ log.performed_by.username }}</small>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted small">No history yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

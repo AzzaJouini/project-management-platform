@@ -1,0 +1,43 @@
+{% extends 'projects/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center">
+                <h4><i class="bi bi-box-arrow-in-right"></i> Login</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">{{ field.label }}</label>
+                        <input 
+                            type="{{ field.field.widget.input_type }}" 
+                            name="{{ field.html_name }}" 
+                            class="form-control" 
+                            placeholder="{{ field.label }}"
+                            {% if field.value %}value="{{ field.value }}"{% endif %}
+                        >
+                        {% if field.errors %}
+                        <div class="text-danger small">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-dark">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                Don't have an account? 
+                <a href="{% url 'projects:register' %}">Register here</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

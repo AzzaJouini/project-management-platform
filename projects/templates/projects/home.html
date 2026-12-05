@@ -1,0 +1,46 @@
+{% extends 'projects/base.html' %}
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 text-center">
+        <i class="bi bi-kanban-fill text-dark" style="font-size: 5rem;"></i>
+        <h1 class="mt-3 fw-bold">Project Management Platform</h1>
+        <p class="text-muted fs-5 mt-3">
+            Organize your projects, manage your team, track tasks and monitor progress — all in one place.
+        </p>
+        <div class="mt-4 d-flex justify-content-center gap-3">
+            <a href="{% url 'projects:register' %}" class="btn btn-dark btn-lg">
+                <i class="bi bi-person-plus"></i> Get Started
+            </a>
+            <a href="{% url 'projects:login' %}" class="btn btn-outline-dark btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 p-3">
+            <i class="bi bi-folder-plus text-dark" style="font-size: 2.5rem;"></i>
+            <h5 class="mt-3">Create Projects</h5>
+            <p class="text-muted small">Create and manage multiple projects with descriptions and timelines.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 p-3">
+            <i class="bi bi-people text-dark" style="font-size: 2.5rem;"></i>
+            <h5 class="mt-3">Manage Teams</h5>
+            <p class="text-muted small">Add members to your projects and assign tasks to the right people.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 p-3">
+            <i class="bi bi-graph-up text-dark" style="font-size: 2.5rem;"></i>
+            <h5 class="mt-3">Track Progress</h5>
+            <p class="text-muted small">Monitor task completion with progress bars and full activity history.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
