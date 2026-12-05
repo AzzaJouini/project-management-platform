@@ -4,7 +4,7 @@ A web platform for running team projects: create projects, add members, assign t
 
 **Context:** Software Architecture course (Django framework), Semester 5 (2026–2027), Licence Business Computing (BI track), Esprit School of Business.
 
-**My role:** planned as a team project, but I built all of it myself: data model, views, permissions, templates and testing.
+**My role:** I designed and developed the application end to end: data model, views, permissions, templates and testing.
 
 **Stack:** Python · Django 6 · SQLite · Bootstrap 5 · Django authentication
 
